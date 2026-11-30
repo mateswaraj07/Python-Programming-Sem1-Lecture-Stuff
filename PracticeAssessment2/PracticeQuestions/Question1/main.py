@@ -171,7 +171,7 @@ t1.join()
 t2.join()
 async def fetch_library_data():
     print("Fetching Library Data...")
-    asyncio.sleep(2)
+    await asyncio.sleep(2)
     print("Library data fetched...")
 async def main():
     await asyncio.gather(
