@@ -1,0 +1,65 @@
+Topic: Student Management System
+- 10 Questions × 5 Marks
+- Easy: 10 Marks
+- Moderate: 25 Marks
+- Difficult: 15 Marks
+Easy (10 Marks)
+Q1. Create Student class with constructor (5)
+Create a Student class with:
+- Roll No
+- Name
+- Marks
+Q2. Create object and display details (5)
+Create two Student objects and display their details.
+Moderate (25 Marks)
+Q3. Implement Getter and Setter for Marks (5)
+- Make marks a private attribute.
+- Create getter and setter methods.
+- Validate marks between 0 and 100.
+Q4. Calculate Grade using methods (5)
+Create a method to calculate grades:
+- 90 and above: A
+- 75–89: B
+- 60–74: C
+- Below 60: D
+Q5. Create Department container class to store multiple students (5)
+- Create a Department class.
+- Store multiple Student objects in a list.
+- Implement add_student() and display_students().
+Q6. Handle invalid marks using Exception Handling (5)
+- Create custom exception InvalidMarksError.
+- Raise it if marks are below 0 or above 100.
+- Handle the exception using try-except.
+Q7. Use datetime module to store admission date (5)
+- Store the current admission date when a Student object is created.
+- Display the date in DD-MM-YYYY format.
+Difficult (15 Marks)
+Q8. Create grade.py module and import it (5)
+- Create a separate file grade.py.
+- Define a function calculate_grade(marks).
+- Import the function into main.py.
+- Use it to display a student's grade.
+Q9. Implement Student and MeritStudent inheritance and override grade calculation method (5)
+- Create parent class Student.
+- Create child class MeritStudent.
+- Use super() to initialize parent attributes.
+- Override the grade calculation method in MeritStudent.
+Q10. Create thread for report generation using sleep() and join() (5)
+- Create a function generate_report().
+- Display report generation started.
+- Use time.sleep(3).
+- Display report generated.
+- Create and start a thread.
+- Use join() to wait for completion.
+
+File structure for your implementation
+MockTest2/
+│
+├── main.py
+└── grade.py
+Instructions:
+- Write complete runnable code.
+- Use main.py as the main execution file.
+- Use grade.py for Q8.
+- You may organize your classes and methods in main.py.
+- Submit all answers together.
