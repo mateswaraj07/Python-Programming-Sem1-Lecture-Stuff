@@ -1,0 +1,98 @@
+Case Study: College Library Management System
+A college wants to develop a Python-based Library Management System to 
+manage books, students, book issuing, returns, fines, and reports.
+The system should maintain book details, validate student information, 
+calculate fines, and generate reports efficiently.
+Section A – Easy (8 marks)
+Q1. Class and Constructor (4 marks)
+Create a class Book with the following attributes:
+- book_id
+- book_name
+- author
+- price
+Initialize all attributes using a constructor.
+Q2. Object Creation and Display (4 marks)
+- Create two objects of the Book class.
+- Create a method display_book() to display all book details.
+- Call the method for both objects.
+Section B – Moderate (20 marks)
+Q3. Encapsulation – Getter and Setter (4 marks)
+Create a class Student with:
+- student_id
+- student_name
+- Private attribute __fine_amount
+Requirements:
+- Create a getter to retrieve the fine amount.
+- Create a setter to update the fine amount.
+- Fine amount cannot be negative.
+- Display the updated fine amount.
+Q4. Core Business Logic (4 marks)
+Create a class LibraryBook with:
+- book_name
+- price
+- days_late
+Create a method calculate_fine().
+Fine calculation rules:
+- Fine is ₹5 per day for the first 5 late days.
+- Fine is ₹10 per day for every additional day.
+Display the total fine.
+Q5. Container Class and Delegation (4 marks)
+Create a class Library that stores multiple Book objects.
+Requirements:
+- Create an empty list inside the constructor.
+- Create add_book(book) to add books.
+- Create display_all_books() to display all books using the Book class's display method.
+- Create total_books() to return the number of books.
+Q6. Exception Handling (4 marks)
+Create a custom exception InvalidBookPriceError.
+Requirements:
+- Create a class Book.
+- Accept book name and price.
+- Price must be greater than zero.
+- Raise the custom exception if the price is invalid.
+- Handle the exception using try-except.
+Q7. Modules and Class Methods (4 marks)
+Create a program using the random and datetime modules.
+Requirements:
+- Create a class LibraryMember.
+- Accept member name.
+- Generate a random membership ID between 1000 and 9999.
+- Store the membership registration date.
+- Create a class variable library_name.
+- Create a class method change_library_name() to update the library name.
+- Display member details and registration date in DD-MM-YYYY format.
+Section C – Difficult (12 marks)
+Q8. Inheritance, Overriding, Modules and Packages (4 marks)
+Create a parent class LibraryMember with:
+- member_name
+- books_issued
+Create a method calculate_limit() that returns a maximum issue limit of 2 books.
+Create a child class PremiumMember that:
+- Inherits from LibraryMember.
+- Uses super() to initialize parent attributes.
+- Overrides calculate_limit() to return a maximum issue limit of 5 books.
+Display the issue limit for both types of members.
+Q9. Operator Overloading and Custom Exception (4 marks)
+Create a class Book with:
+- book_name
+- price
+Requirements:
+- Overload the + operator to calculate the combined price of two Book objects.
+- Create a custom exception InvalidPriceError.
+- Raise the exception if a book's price is zero or negative.
+- Handle the exception appropriately.
+Q10. Multithreading and Asyncio (4 marks)
+The library needs to generate reports and send notifications.
+Requirements:
+1. Create a function generate_report() that prints a starting message, waits for 3 seconds using time.sleep(), and prints a completion message.
+2. Create a function send_notification() that prints a starting message, waits for 2 seconds, and prints a completion message.
+3. Create two threads using threading.Thread().
+4. Start both threads and use join() to wait for them.
+5. Create an asynchronous function fetch_library_data() that waits for 2 seconds using asyncio.sleep() and prints "Library Data Fetched".
+6. Execute the asynchronous function using asyncio.run().
+
+Submission instructions
+- Write each answer separately, labelled Q1 to Q10.
+- Include complete runnable code wherever required.
+- You may use one Python file per question or clearly separate your answers.
+- Don't worry about perfect formatting; focus on correct implementation.
