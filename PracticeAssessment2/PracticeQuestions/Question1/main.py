@@ -15,7 +15,7 @@ class Book:
 #Q3
 class Student:
     def __init__(self,student_id,student_name,fine_amt):
-        self.student_id=student_name
+        self.student_id=student_id
         self.student_name=student_name
         self.__fine_amt=fine_amt
     def get_fine_amt(self):
