@@ -1,0 +1,71 @@
+Topic: Shopping Management System
+- 10 Questions × 5 marks
+- Easy: 10 marks
+- Moderate: 25 marks
+- Difficult: 15 marks
+- Suggested time: 90 minutes
+Easy (10 Marks)
+Q1. Create Product class with constructor (5)
+Create a Product class with:
+- Product ID
+- Product Name
+- Price
+- Quantity
+Q2. Create objects and display details (5)
+- Create two Product objects.
+- Create display_product() method.
+- Display details of both products.
+Moderate (25 Marks)
+Q3. Implement Getter and Setter for Price (5)
+- Make price a private attribute.
+- Create getter and setter methods.
+- Price cannot be negative or zero.
+Q4. Calculate Total Bill using methods (5)
+
+Create a method calculate_total().
+- Calculate price × quantity.
+- Apply 10% discount if total bill is above ₹5,000.
+- Return the final bill.
+Q5. Create ShoppingCart container class (5)
+- Store multiple Product objects in a list.
+- Implement add_product().
+- Implement display_products().
+- Implement calculate_bill() to return the total bill.
+Q6. Handle invalid product price using Exception Handling (5)
+- Create custom exception InvalidPriceError.
+- Raise it if product price is less than or equal to zero.
+- Handle it using try-except.
+Q7. Use random and datetime modules (5)
+Create a class Order:
+- Accept customer name.
+- Generate a random order ID between 1000 and 9999.
+- Store order date using datetime.
+- Display order details with date in DD-MM-YYYY format.
+Difficult (15 Marks)
+Q8. Create payment.py module and import it (5)
+- Create a separate file payment.py.
+- Define function calculate_payment(amount).
+- Apply 5% processing charge.
+- Import the function into main.py.
+- Display the final payment amount.
+Q9. Implement Product and PremiumProduct inheritance (5)
+- Create parent class Product.
+- Create child class PremiumProduct.
+- Use super() to initialize parent attributes.
+- Override calculate_total() to apply a 15% discount instead of 10%.
+Q10. Multithreading and Asyncio (5)
+- Create a function generate_sales_report().
+- Print starting message.
+- Use time.sleep(3).
+- Print completion message.
+- Create a thread and use start() and join().
+- Create an asynchronous function fetch_sales_data().
+- Use await asyncio.sleep(2).
+- Execute using asyncio.run().
+
+Required file structure
+MockTest3/
+│
+├── main.py
+└── payment.py
+Submission: Write all answers in main.py and the required function in payment.py.
