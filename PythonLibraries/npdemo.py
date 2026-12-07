@@ -52,3 +52,5 @@ marks1=np.array([[15,43,44,75,72],
                  [10,20,30,40,50]])
 print(marks1+10) #adds 10 to each element of the array
 print(marks1-10) #subtracts 10 from each element of the array
+print(marks1*2) #multiplies each element of the array by 2
+print(marks1/2) #divides each element of the array by 2
