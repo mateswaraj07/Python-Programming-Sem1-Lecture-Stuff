@@ -71,3 +71,12 @@ print(np.count_nonzero(marks1>50)) #prints the count of the elements greater tha
 print(np.nonzero(marks1>50)) #prints the indices of the elements greater than 50
 print(np.all(marks1>50)) #checks if all elements are greater than 50
 print(np.any(marks1>50)) #checks if any element is greater than 50
+
+#Axis operations
+print(np.sum(marks1,axis=0)) #prints the sum of each column
+print(np.sum(marks1,axis=1)) #prints the sum of each row
+print(np.mean(marks1,axis=0)) #prints the mean of each column
+print(np.mean(marks1,axis=1)) #prints the mean of each row
+print(marks1.T) #transposes the array
+print(marks1.sum(axis=0)) #prints the sum of each column
+print(marks1.sum(axis=1)) #prints the sum of each row
