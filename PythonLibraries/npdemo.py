@@ -54,3 +54,20 @@ print(marks1+10) #adds 10 to each element of the array
 print(marks1-10) #subtracts 10 from each element of the array
 print(marks1*2) #multiplies each element of the array by 2
 print(marks1/2) #divides each element of the array by 2
+
+#Aggregate functions
+print(np.sum(marks1)) #prints the sum of all elements of the array
+print(np.mean(marks1)) #prints the mean of all elements of the array
+print(np.median(marks1)) #prints the median of all elements of the array
+print(np.std(marks1)) #prints the standard deviation of all elements of the array
+print(np.min(marks1)) #prints the minimum element of the array
+print(np.max(marks1)) #prints the maximum element of the array
+print(np.argmin(marks1)) #prints the index of the minimum element of the array
+print(np.argmax(marks1)) #prints the index of the maximum element of the array
+print(np.sort(marks1)) #sorts the array in ascending order
+print(np.unique(marks1)) #prints the unique elements of the array
+print(np.where(marks1>50)) #prints the indices of the elements greater than 50
+print(np.count_nonzero(marks1>50)) #prints the count of the elements greater than 50
+print(np.nonzero(marks1>50)) #prints the indices of the elements greater than 50
+print(np.all(marks1>50)) #checks if all elements are greater than 50
+print(np.any(marks1>50)) #checks if any element is greater than 50
