@@ -44,3 +44,11 @@ print(marks[2,1:4]) #prints elements from index 1 to 3 of the third row
 print(marks[3,:]) #prints all elements of the fourth row
 print(marks[:,2]) #prints all elements of the third column
 print(marks[1:3,1:4]) #prints elements from index 1 to 2 of rows and index 1 to 3 of columns
+
+#Mathematical operations
+marks1=np.array([[15,43,44,75,72],
+                 [12,34,56,78,90],
+                 [11,22,33,44,55],
+                 [10,20,30,40,50]])
+print(marks1+10) #adds 10 to each element of the array
+print(marks1-10) #subtracts 10 from each element of the array
