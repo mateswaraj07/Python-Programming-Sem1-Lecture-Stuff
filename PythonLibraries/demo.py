@@ -14,4 +14,4 @@ data={
     "NTIM":[35,55,42,63]
 }
 df = pd.DataFrame(data)
-print(data)
+print(df)
