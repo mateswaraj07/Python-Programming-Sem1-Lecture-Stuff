@@ -5,3 +5,8 @@ Applications:
 Data cleaning
 Data preprocessing
 Data Analysis and many more...
+
+Use Pandas When-
+Working with CSV and Excel datasets
+Cleaning and preparing data
+Filtering and Grouping Data....
