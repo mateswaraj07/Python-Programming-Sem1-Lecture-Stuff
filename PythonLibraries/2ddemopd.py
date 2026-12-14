@@ -37,3 +37,22 @@ print(df1.loc[1:3])
 print(df1.loc[0:2])
 
 print(df1.loc[0,"Python"])
+
+#Add a new column
+df1["Total"]=df1["Python"]+df1["DSA"]+df1["ADBMS"]+df1["NTIM"]
+print(df1)
+print(df1.shape)
+
+#Calculate Average
+df1["Average"]=(df1["Python"]+df1["DSA"]+df1["ADBMS"]+df1["NTIM"])/4
+# #or df1["Average"]=df1[["Python"]+df1["DSA"]+df1["ADBMS"]+df1["NTIM"]].mean(axis=1)
+print(df1)
+print(df1.shape)
+
+#Rename a Col
+df1.rename(columns={"ADBMS":"Advanced DBMS"},inplace=True)
+print(df1)
+
+#DELETE A COL
+df1.drop(columns=["Average"],inplace=True)
+print(df1)
