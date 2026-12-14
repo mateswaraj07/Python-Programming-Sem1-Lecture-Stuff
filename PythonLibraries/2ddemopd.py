@@ -28,3 +28,12 @@ print(df1)
 print(df1["Name"])
 #2. Multiple cols
 print(df1[["Name","Python"]])
+
+#Selectimg rows
+print(df1.loc[0])
+print(df1.loc[3])
+
+print(df1.loc[1:3])
+print(df1.loc[0:2])
+
+print(df1.loc[0,"Python"])
