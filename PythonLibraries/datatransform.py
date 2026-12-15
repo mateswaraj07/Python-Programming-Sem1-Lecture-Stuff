@@ -184,8 +184,21 @@ print(r3)
 r4=pd.merge(students,marks,on="Rno",how="right")
 print(r4)
 
-
-
+#DATE AND TIME DATA
+#Create a date column
+sensor_data=pd.DataFrame({
+    "Date":[
+        "2026-12-01 09:00",
+        "2026-12-01 10:00",
+        "2026-12-01 11:00",
+        "2026-12-02 09:00",
+        "2026-12-02 10:00"
+    ],
+    "temperature":[25,30,31,29,31],
+    "Humidity":[65,60,58,63,31]
+})
+sensor_data["Date"]=pd.to_datetime(sensor_data["Date"])
+print(sensor_data)
 
 
 # # import pandas as pd
