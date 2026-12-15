@@ -171,6 +171,20 @@ result = pd.merge(students, marks, on="Rno")
 
 print(result)
 
+#Inner Join
+r1=pd.merge(students,marks,on="Rno",how="inner")
+print(r1)
+#Left Join
+r2=pd.merge(students,marks,on="Rno",how="left")
+print(r2)
+#Outer Join
+r3=pd.merge(students,marks,on="Rno",how="outer")
+print(r3)
+#Right Join
+r4=pd.merge(students,marks,on="Rno",how="right")
+print(r4)
+
+
 
 
 
