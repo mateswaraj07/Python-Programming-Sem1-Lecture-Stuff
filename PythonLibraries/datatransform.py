@@ -151,6 +151,27 @@ combined = pd.concat([group1, group2], ignore_index=True)
 print("\nCombined Dataset:")
 print(combined)
 
+# Merging two DataFrames
+
+students = pd.DataFrame({
+    "Rno": [101, 102, 103, 104],
+    "Name": ["Ashish", "Charu", "Dev", "Rohan"]
+})
+
+marks = pd.DataFrame({
+    "Rno": [101, 102, 103, 104],
+    "Python": [78, 82, 72, 86],
+    "DSA": [38, 70, 72, 75],
+    "ADBMS": [88, 92, 85, 74],
+    "NTIM": [35, 55, 42, 63]
+})
+
+# Merge both DataFrames using Rno
+result = pd.merge(students, marks, on="Rno")
+
+print(result)
+
+
 
 
 # # import pandas as pd
