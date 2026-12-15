@@ -1,47 +1,242 @@
 import pandas as pd
-df=pd.read_csv("sales.csv")
+import os
+
+# Reading CSV file
+path = os.path.join(os.path.dirname(__file__), "sales.csv")
+
+df = pd.read_csv(path)
 print(df)
 
-#Caluclate 
-df["Revenue"]=df["Quantity"]*df["Price"]
+
+# --------------------------------------------------
+# DISPLAY FIRST AND LAST RECORDS
+# --------------------------------------------------
+
+print("\nFirst 5 records:")
+print(df.head())
+
+print("\nLast 5 records:")
+print(df.tail())
+
+
+# --------------------------------------------------
+# DATA TRANSFORMATION
+# --------------------------------------------------
+
+# Calculate Revenue
+df["Revenue"] = df["Quantity"] * df["Price"]
+print("\nRevenue:")
 print(df)
 
-#create price category
-df["Price_Category"]=df["Price"].apply(
-    lambda x:"Premium" if x>100
-        else "Medium" if x>=30
-        else "Budget"
+
+# Create Price Category
+df["Price_Category"] = df["Price"].apply(
+    lambda x: "Premium" if x > 100
+    else "Medium" if x >= 30
+    else "Budget"
 )
-print(df[["Product","Price","Price_Category"]])
 
-#Caluclate discount and dicounted price
-#10% dicount on all products
-df["Discount"]=df["Price"]*0.10
-df["Discount_price"]=df["Price"]-df["Dicount"]
-print(df["Product","Price","Dicount","Discount_price"])
+print("\nPrice Category:")
+print(df[["Product", "Price", "Price_Category"]])
 
-disc_rates={
-    "Electronics":0.10,
-    "Furniture":0.15,
-    "Office Supplies":0.15,
-    "Stationary":0.08
+
+# --------------------------------------------------
+# CALCULATE DISCOUNT AND DISCOUNTED PRICE
+# --------------------------------------------------
+
+# 10% discount on all products
+df["Discount"] = df["Price"] * 0.10
+
+df["Discount_Price"] = df["Price"] - df["Discount"]
+
+print("\nDiscounted Price:")
+print(df[["Product", "Price", "Discount", "Discount_Price"]])
+
+
+# Category-wise discount rates
+disc_rates = {
+    "Electronics": 0.10,
+    "Furniture": 0.15,
+    "Office Supplies": 0.15,
+    "Stationery": 0.08
 }
-df["Dicount_Rate"]=df["Category"].map(disc_rates)
-df["Final_Price"]=(df["Price"]*(1-df["Dicount_Rate"]))
-print(df[[
-    "Product",
-    "Category",
-    "Price",
-    "Discount_Rate",
-    "Final_Price"
-]])
+
+# Apply discount rate according to category
+df["Discount_Rate"] = df["Category"].map(disc_rates)
+
+# Calculate final price after discount
+df["Final_Price"] = df["Price"] * (1 - df["Discount_Rate"])
+
+print("\nFinal Price:")
+print(df[
+    [
+        "Product",
+        "Category",
+        "Price",
+        "Discount_Rate",
+        "Final_Price"
+    ]
+])
 
 
-#Grouping and Aggregation
-#Caluclate revenue category wise
-category_sales=df.groupby("Category")["Revenue"].sum()
+# --------------------------------------------------
+# GROUPING AND AGGREGATION
+# --------------------------------------------------
+
+# Calculate revenue category-wise
+category_sales = df.groupby("Category")["Revenue"].sum()
+
+print("\nCategory-wise Sales:")
 print(category_sales)
 
-#Calcualte total quantity sold category
-category_qty=df.groupby("Category"["Quantity"]).sum()
+
+# Calculate total quantity sold category-wise
+category_qty = df.groupby("Category")["Quantity"].sum()
+
+print("\nCategory-wise Quantity:")
 print(category_qty)
+
+
+# Calculate multiple aggregate values
+category_report = df.groupby("Category").agg(
+    Total_ord=("OrderID", "count"),
+    Total_qty=("Quantity", "sum"),
+    Total_rev=("Revenue", "sum"),
+    Avg_ord_revenue=("Revenue", "mean"),
+    Avg_Unit_price=("Price", "mean")
+)
+
+print("\nCategory-wise Report:")
+print(category_report)
+
+
+# --------------------------------------------------
+# OVERALL SUMMARY
+# --------------------------------------------------
+
+print("\nOverall Summary:")
+
+print("Total Revenue:", df["Revenue"].sum())
+
+print("Total Quantity Sold:", df["Quantity"].sum())
+
+print("Average Revenue per Order:", df["Revenue"].mean())
+
+print("Highest Order Revenue:", df["Revenue"].max())
+
+print("Lowest Order Revenue:", df["Revenue"].min())
+
+print("Total Orders:", df["OrderID"].count())
+
+
+# --------------------------------------------------
+# CONCATENATING DATASETS
+# --------------------------------------------------
+
+# Creating Group 1
+group1 = pd.DataFrame({
+    "Name": ["Akshay", "Reva"],
+    "Marks": [67, 80]
+})
+
+# Creating Group 2
+group2 = pd.DataFrame({
+    "Name": ["Charu", "Dev"],
+    "Marks": [89, 20]
+})
+
+# Combining both datasets
+combined = pd.concat([group1, group2], ignore_index=True)
+
+print("\nCombined Dataset:")
+print(combined)
+
+
+
+# # import pandas as pd
+# import pandas as pd
+# import os
+
+# # Reading CSV file
+# path = os.path.join(os.path.dirname(__file__), "sales.csv")
+
+# df = pd.read_csv(path)
+# print(df)
+
+
+# # Continue with your Pandas operations
+# print("\nFirst 5 records:")
+# print(df.head())
+
+# print("\nLast 5 records:")
+# print(df.tail())
+
+# #Caluclate 
+# df["Revenue"]=df["Quantity"]*df["Price"]
+# print(df)
+
+# #create price category
+# df["Price_Category"]=df["Price"].apply(
+#     lambda x:"Premium" if x>100
+#         else "Medium" if x>=30
+#         else "Budget"
+# )
+# print(df[["Product","Price","Price_Category"]])
+
+# #Caluclate discount and dicounted price
+# #10% dicount on all products
+# df["Discount"]=df["Price"]*0.10
+# df["Discount_price"]=df["Price"]-df["Dicount"]
+# print(df["Product","Price","Dicount","Discount_price"])
+
+# disc_rates={
+#     "Electronics":0.10,
+#     "Furniture":0.15,
+#     "Office Supplies":0.15,
+#     "Stationary":0.08
+# }
+# df["Dicount_Rate"]=df["Category"].map(disc_rates)
+# df["Final_Price"]=(df["Price"]*(1-df["Dicount_Rate"]))
+# print(df[[
+#     "Product",
+#     "Category",
+#     "Price",
+#     "Discount_Rate",
+#     "Final_Price"
+# ]])
+
+
+# #Grouping and Aggregation
+# #Caluclate revenue category wise
+# category_sales=df.groupby("Category")["Revenue"].sum()
+# print(category_sales)
+
+# #Calcualte total quantity sold category
+# category_qty=df.groupby("Category"["Quantity"]).sum()
+# print(category_qty)
+
+
+# #Calculate multiple aggregate values
+# category_report=df.groupby("Category").agg(
+#     Total_ord=("OrderID","count"),
+#     Total_qty=("Quantity","sum"),
+#     Total_rev=("Revenue","sum"),
+#     Avg_ord_revenue=("Revenue","mean"),
+#     Avg_Unit_price=("Price","mean")
+# )
+# print(category_report)
+
+# #Overall Summary
+# print("Total Revenue: ",df["Revenue"].sum())
+# print("Total Quantity sold: ",df["Quantity"].sum())
+# print("Average revenue per order: ",df["Revenue"].mean())
+# print("Highest order revenue: ",df["Revenue"].max())
+# print("Lowest order revenue: ",df["Revenue"].min())
+# print("Total orders: ",df["OrderID"].count())
+
+# #Concatenating datasets
+# group1=pd.DataFrame({"Name":["Akshay","Reva"]},
+#                     {"Marks":[67,80]})
+# group2=pd.DataFrame({"Name":["Charu","Dev"]},
+#                     {"Marks":[89,20]})
+# combined=pd.concat(group1,group2)
