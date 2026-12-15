@@ -184,22 +184,93 @@ print(r3)
 r4=pd.merge(students,marks,on="Rno",how="right")
 print(r4)
 
-#DATE AND TIME DATA
-#Create a date column
-sensor_data=pd.DataFrame({
-    "Date":[
+
+import pandas as pd
+
+# --------------------------------------------------
+# DATE AND TIME DATA
+# --------------------------------------------------
+
+# Create a DataFrame with date and time
+sensor_data = pd.DataFrame({
+    "Date": [
         "2026-12-01 09:00",
         "2026-12-01 10:00",
         "2026-12-01 11:00",
         "2026-12-02 09:00",
         "2026-12-02 10:00"
     ],
-    "temperature":[25,30,31,29,31],
-    "Humidity":[65,60,58,63,31]
+    "Temperature": [25, 30, 31, 29, 31],
+    "Humidity": [65, 60, 58, 63, 31]
 })
-sensor_data["Date"]=pd.to_datetime(sensor_data["Date"])
+
+# Convert Date column into datetime format
+sensor_data["Date"] = pd.to_datetime(sensor_data["Date"])
+
+print("\nOriginal Sensor Data:")
 print(sensor_data)
 
+
+# --------------------------------------------------
+# EXTRACT DATE COMPONENTS
+# --------------------------------------------------
+
+# Extract day
+sensor_data["Day"] = sensor_data["Date"].dt.day
+
+# Extract hour
+sensor_data["Hour"] = sensor_data["Date"].dt.hour
+
+# Extract month
+sensor_data["Month"] = sensor_data["Date"].dt.month
+
+# Extract year
+sensor_data["Year"] = sensor_data["Date"].dt.year
+
+print("\nDate Components:")
+print(sensor_data)
+
+
+# --------------------------------------------------
+# DAILY AVERAGE TEMPERATURE
+# --------------------------------------------------
+
+# Extract date only (remove time)
+sensor_data["Dateonly"] = sensor_data["Date"].dt.date
+
+# Calculate daily average temperature
+daily_avg = sensor_data.groupby("Dateonly")["Temperature"].mean()
+
+print("\nDaily Average Temperature:")
+print(daily_avg)
+
+# #DATE AND TIME DATA
+# #Create a date column
+# sensor_data=pd.DataFrame({
+#     "Date":[
+#         "2026-12-01 09:00",
+#         "2026-12-01 10:00",
+#         "2026-12-01 11:00",
+#         "2026-12-02 09:00",
+#         "2026-12-02 10:00"
+#     ],
+#     "temperature":[25,30,31,29,31],
+#     "Humidity":[65,60,58,63,31]
+# })
+# sensor_data["Date"]=pd.to_datetime(sensor_data["Date"])
+# print(sensor_data)
+
+# #Extract date components
+# sensor_data["Day"]=sensor_data["Date"].dt.day
+# sensor_data["Hour"]=sensor_data["Date"].dt.hour
+# sensor_data["Month"]=sensor_data["Date"].dt.month
+# sensor_data["Year"]=sensor_data["Date"].dt.year
+# print(sensor_data)
+
+# #Daily Average Temperature
+# sensor_data["Dateonly"]=sensor_data["Date"].dt.date
+# daily_avg=sensor_data.groupby("Dateonly")["Temperature"].mean()
+# print(daily_avg)
 
 # # import pandas as pd
 # import pandas as pd
