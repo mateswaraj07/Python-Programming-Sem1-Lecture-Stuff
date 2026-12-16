@@ -237,3 +237,15 @@ df.groupby("Product")["Revenue"].sum().plot(
     title="Product wise Revenue"
 )
 
+#histogram - distribution of temperature
+sensor_data["Temperature"].plot(
+    kind="hist",
+    title="Temperature Distribution",
+    bins=5
+)
+
+#Line chart-temperature variation
+sensor_data["Temperature"].plot(
+    kind="line",
+    title="Temperature Variation"
+)
