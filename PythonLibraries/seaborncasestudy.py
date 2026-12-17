@@ -39,3 +39,42 @@ plt.ylabel('Tip ($)')
 plt.title('Scatter Plot: Total Bill vs Tip')
 plt.grid(True)
 plt.show()
+
+"""Case Study 2: Problem Statement Using the car_crashes dataset:
+Create a NumPy array of total crashes from the dataset. (2 M)
+Create a Series for alcohol-related crashes (alcohol). (5 M)
+Check for missing values and fill missing entries in not_distracted using the column mean. (5 M)
+Select all rows where speeding rate is greater than median. (5 M)
+Plot a scatter plot of alcohol vs speeding. (8 M)"""
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+# Load dataset
+df = sns.load_dataset('car_crashes')
+# Q1: NumPy array of total crashes
+crashes = np.array(df['total'])
+print("Total Crashes:")
+print(crashes)
+# Q2: Series of alcohol-related crashes
+alcohol_series = pd.Series(df['alcohol'])
+print("Alcohol Series:")
+print(alcohol_series)
+# Q3: Check and fill missing values
+print("Missing values before:")
+print(df['not_distracted'].isnull().sum())
+mean_value = df['not_distracted'].mean()
+df['not_distracted'] = df['not_distracted'].fillna(mean_value)
+print("Missing values after:")
+print(df['not_distracted'].isnull().sum())
+# Q4: Rows where speeding > median
+median_value = df['speeding'].median()
+result = df[df['speeding'] > median_value]
+print("Rows with speeding greater than median:")
+print(result)
+# Q5: Scatter plot
+plt.scatter(df['alcohol'], df['speeding'])
+plt.xlabel('Alcohol')
+plt.ylabel('Speeding')
+plt.title('Alcohol vs Speeding')
+plt.show()
