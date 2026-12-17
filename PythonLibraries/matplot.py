@@ -58,3 +58,52 @@ plt.legend()
 plt.grid(True)
 plt.ylim(0,100)
 plt.show()
+
+
+#Scatter Plot - Student Performance
+plt.scatter(
+    sub_avg,
+    sub_avg[:4],
+    color="orange",
+    s=100
+)
+plt.title("Scatter plot demonstration")
+plt.xlabel("Subject Average")
+plt.ylabel("Student Average")
+plt.grid(True)
+plt.show()
+
+#Scatter Plot 2
+study_hrs=np.array([1,2,3,4,5,6,7])
+stud_marks=np.array([40,78,56,85,60,96,74])
+plt.scatter(study_hrs,stud_marks,color="green")
+plt.title("Study Hours vs Marks")
+plt.xlabel("Study Hours")
+plt.ylabel("Marks")
+plt.grid(True)
+plt.show()
+
+#2B. Horizontal Bar chart-Student wise average
+plt.barh(
+    students,
+    stud_avg,
+    color=["blue","green","orange","purple","cyan"]
+)
+plt.title("Student wise average marks")
+plt.xlabel("Students")
+plt.ylabel("Average marks")
+plt.xlim(0,100)
+plt.show()
+
+#Histogram
+all_marks=marks.flatten()
+plt.hist(
+    all_marks,
+    bins=5,
+    color="skyblue",
+    edgecolor="black"
+)
+plt.title("Distribution of marks")
+plt.xlabel("Marks")
+plt.ylabel("Frequency")
+plt.show()
